@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dossiê SQL</title>
+  <meta name="description" content="Jogo de investigação para aprender SQL: resolva casos escrevendo suas próprias consultas.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 7h11l3 4h14v16H2z' fill='%23dcb572'/%3E%3Ccircle cx='15' cy='19' r='5' fill='none' stroke='%2317242f' stroke-width='2.5'/%3E%3Cpath d='M19 23l5 5' stroke='%2317242f' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <a class="marca" href="#/">Dossiê SQL</a>
+    <nav aria-label="Principal">
+      <a href="#/casos" data-nav="casos">Casos</a>
+      <a href="#/guia" data-nav="guia">Guia de SQL</a>
+      <a href="#/progresso" data-nav="progresso">Meu progresso</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1"></main>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <noscript><p>Este jogo precisa de JavaScript ativado.</p></noscript>
+
+  <!-- Motor SQL (SQLite compilado para o navegador) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/sql-wasm.js"></script>
+  <script src="casos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
