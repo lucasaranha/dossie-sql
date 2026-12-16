@@ -267,7 +267,7 @@
             saida))),
       el('section', { class: 'trilha' },
         el('h2', {}, 'A trilha de casos'),
-        el('p', {}, 'Cada caso pede um comando novo. Faça na ordem para subir de nível sem tropeçar.'),
+        el('p', {}, 'Os primeiros casos treinam os comandos básicos e os seguintes trazem comandos novos. Faça na ordem.'),
         el('ol', {}, CASOS.map((c) => el('li', {},
           el('a', { href: `#/caso/${c.id}` },
             el('span', { class: 'trilha-num' }, numeroDe(c)),

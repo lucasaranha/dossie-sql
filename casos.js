@@ -98,6 +98,344 @@ window.CASOS = [
 
   /* ───────────────────────────── CASO 2 ───────────────────────────── */
   {
+    id: 'cafe-salgado',
+    nivel: 'Iniciante',
+    xp: 50,
+    titulo: 'O café salgado',
+    resumo: 'Trocaram o açúcar da copa por sal, e o seu Jair tomou o primeiro gole.',
+    conceitos: ['SELECT', 'WHERE', 'AND', 'IN'],
+    briefing: [
+      'Usinagem Pedra Alta, segunda-feira, 6 de abril de 2026. O seu Jair serviu o café, adoçou, tomou um gole e cuspiu tudo na pia. O açucareiro estava cheio de sal.',
+      'A dona Neide, da limpeza, usou o açúcar às 6h, com a copa vazia, e estava normal. O seu Jair provou o sal às 7h. Ela também reparou que a tampa do açucareiro ficou suja de graxa, e ali quem mexe com graxa é o pessoal da Usinagem e da Manutenção.',
+    ],
+    objetivos: [
+      'Veja quem entrou na copa entre 6h e 7h do dia 6.',
+      'Dessas pessoas, separe quem é da Usinagem ou da Manutenção.',
+      'Confira como cada suspeito toma café. Quem usa açúcar não ia salgar o próprio café.',
+    ],
+    pergunta: 'Quem colocou sal no açucareiro?',
+    consultaInicial: 'SELECT * FROM copa;',
+    dicas: [
+      'O horário é texto no formato hora:minuto e dá para comparar: WHERE data = \'2026-04-06\' AND hora > \'06:00\' AND hora < \'07:00\'.',
+      'Com os ids anotados: SELECT * FROM funcionarios WHERE id IN (…) AND setor IN (\'Usinagem\', \'Manutenção\').',
+      'Na tabela vaquinha_cafe, procure entre os suspeitos quem toma o café \'Puro\'.',
+    ],
+    respostaHash: 'c1c62fa0',
+    desfecho: 'A pessoa confessou, disse que era pegadinha de aniversário e ficou devendo um pacote de café para a vaquinha. Você filtrou por data e horário com WHERE e AND, e usou IN para conferir vários ids e setores de uma vez.',
+    tabelas: [
+      {
+        nome: 'copa',
+        colunas: ['id INTEGER PRIMARY KEY', 'funcionario_id INTEGER REFERENCES funcionarios(id)', 'data TEXT', 'hora TEXT'],
+        linhas: [
+          [1, 9, '2026-04-03', '06:20'],
+          [2, 3, '2026-04-03', '06:40'],
+          [3, 2, '2026-04-06', '05:45'],
+          [4, 3, '2026-04-06', '05:50'],
+          [5, 4, '2026-04-06', '06:05'],
+          [6, 5, '2026-04-06', '06:12'],
+          [7, 8, '2026-04-06', '06:20'],
+          [8, 10, '2026-04-06', '06:31'],
+          [9, 11, '2026-04-06', '06:44'],
+          [10, 9, '2026-04-06', '06:52'],
+          [11, 1, '2026-04-06', '07:00'],
+          [12, 12, '2026-04-06', '07:15'],
+          [13, 7, '2026-04-06', '09:30'],
+        ],
+      },
+      {
+        nome: 'funcionarios',
+        colunas: ['id INTEGER PRIMARY KEY', 'nome TEXT', 'setor TEXT'],
+        linhas: [
+          [1, 'Jair Monteiro', 'Usinagem'],
+          [2, 'Neide Araújo', 'Limpeza'],
+          [3, 'Alan Ferreira', 'Usinagem'],
+          [4, 'Bianca Teixeira', 'Qualidade'],
+          [5, 'Cauã Barbosa', 'Manutenção'],
+          [6, 'Dalva Nascimento', 'RH'],
+          [7, 'Emerson Pacheco', 'Pintura'],
+          [8, 'Franciele Amorim', 'Usinagem'],
+          [9, 'Gustavo Tavares', 'Manutenção'],
+          [10, 'Heloísa Braga', 'Logística'],
+          [11, 'Ítalo Mendes', 'Usinagem'],
+          [12, 'Jéssica Cordeiro', 'Manutenção'],
+        ],
+      },
+      {
+        nome: 'vaquinha_cafe',
+        colunas: ['funcionario_id INTEGER REFERENCES funcionarios(id)', 'como_toma TEXT'],
+        linhas: [
+          [1, 'Açúcar'],
+          [2, 'Açúcar'],
+          [3, 'Puro'],
+          [4, 'Puro'],
+          [5, 'Açúcar'],
+          [6, 'Adoçante'],
+          [7, 'Puro'],
+          [8, 'Puro'],
+          [9, 'Açúcar'],
+          [10, 'Adoçante'],
+          [11, 'Açúcar'],
+          [12, 'Adoçante'],
+        ],
+      },
+    ],
+  },
+
+  /* ───────────────────────────── CASO 3 ───────────────────────────── */
+  {
+    id: 'robo-sumido',
+    nivel: 'Iniciante',
+    xp: 50,
+    titulo: 'O robô sumiu na véspera',
+    resumo: 'O robô seguidor de linha da turma de Mecatrônica desapareceu um dia antes da competição.',
+    conceitos: ['SELECT', 'WHERE', 'AND', 'IN'],
+    briefing: [
+      'Escola Técnica Ponte Nova, quarta-feira, 20 de maio de 2026. A competição regional é amanhã, e o robô seguidor de linha da turma de Mecatrônica sumiu do Laboratório de Robótica.',
+      'Às 18h o professor Vicente esvaziou o laboratório e guardou o robô. Às 21h o armário estava vazio. O inspetor Wagner viu alguém sair com a mochila estufada e garante que é aluno da noite, de Eletrônica ou de Automação, os dois cursos que também vão competir.',
+      'O robô estava descarregado. Quem levou deve ter pegado um carregador ou um cabo no mesmo dia.',
+    ],
+    objetivos: [
+      'Liste quem entrou no Laboratório de Robótica entre 18h e 21h do dia 20.',
+      'Separe os alunos da noite que fazem Eletrônica ou Automação.',
+      'Veja qual deles pegou um carregador LiPo ou um cabo USB naquele dia.',
+    ],
+    pergunta: 'Quem levou o robô?',
+    consultaInicial: 'SELECT * FROM acessos_lab;',
+    dicas: [
+      'Junte três condições com AND: o dia e os dois limites de horário, hora > \'18:00\' e hora < \'21:00\'.',
+      'Na tabela alunos: WHERE id IN (…) AND turno = \'Noite\' AND curso IN (\'Eletrônica\', \'Automação\').',
+      'Na tabela emprestimos, filtre pelos suspeitos, pelo dia e por item IN (\'Carregador LiPo\', \'Cabo USB\').',
+    ],
+    respostaHash: '0ddd56be',
+    desfecho: 'A pessoa queria copiar o código para a própria equipe. O robô voltou de manhã e a turma de Mecatrônica competiu assim mesmo. Você usou AND para juntar condições e IN para testar listas de ids, cursos e itens.',
+    tabelas: [
+      {
+        nome: 'acessos_lab',
+        colunas: ['id INTEGER PRIMARY KEY', 'aluno_id INTEGER REFERENCES alunos(id)', 'data TEXT', 'hora TEXT'],
+        linhas: [
+          [1, 11, '2026-05-19', '19:30'],
+          [2, 7, '2026-05-19', '20:00'],
+          [3, 1, '2026-05-20', '09:10'],
+          [4, 3, '2026-05-20', '16:30'],
+          [5, 11, '2026-05-20', '17:40'],
+          [6, 2, '2026-05-20', '18:15'],
+          [7, 6, '2026-05-20', '18:40'],
+          [8, 4, '2026-05-20', '19:05'],
+          [9, 5, '2026-05-20', '19:50'],
+          [10, 9, '2026-05-20', '20:20'],
+          [11, 10, '2026-05-20', '21:10'],
+        ],
+      },
+      {
+        nome: 'alunos',
+        colunas: ['id INTEGER PRIMARY KEY', 'nome TEXT', 'curso TEXT', 'turno TEXT'],
+        linhas: [
+          [1, 'Rafael Siqueira', 'Mecatrônica', 'Manhã'],
+          [2, 'Letícia Moraes', 'Eletrônica', 'Noite'],
+          [3, 'Murilo Assis', 'Mecatrônica', 'Tarde'],
+          [4, 'Nicole Fagundes', 'Automação', 'Noite'],
+          [5, 'Otto Lemos', 'Mecânica', 'Noite'],
+          [6, 'Pietra Galvão', 'Mecatrônica', 'Noite'],
+          [7, 'Ruan Cabral', 'Eletrônica', 'Tarde'],
+          [8, 'Sofia Menezes', 'Automação', 'Manhã'],
+          [9, 'Theo Barreto', 'Eletrônica', 'Noite'],
+          [10, 'Valentina Rios', 'Mecânica', 'Tarde'],
+          [11, 'Yago Pimentel', 'Automação', 'Noite'],
+          [12, 'Alice Portela', 'Eletrônica', 'Manhã'],
+        ],
+      },
+      {
+        nome: 'emprestimos',
+        colunas: ['id INTEGER PRIMARY KEY', 'aluno_id INTEGER REFERENCES alunos(id)', 'item TEXT', 'data TEXT'],
+        linhas: [
+          [1, 9, 'Cabo USB', '2026-05-19'],
+          [2, 1, 'Cabo USB', '2026-05-20'],
+          [3, 2, 'Multímetro', '2026-05-20'],
+          [4, 11, 'Cabo USB', '2026-05-20'],
+          [5, 6, 'Chave Allen', '2026-05-20'],
+          [6, 4, 'Carregador LiPo', '2026-05-20'],
+          [7, 5, 'Carregador LiPo', '2026-05-20'],
+          [8, 9, 'Protoboard', '2026-05-20'],
+        ],
+      },
+    ],
+  },
+
+  /* ───────────────────────────── CASO 4 ───────────────────────────── */
+  {
+    id: 'batida-expedicao',
+    nivel: 'Iniciante',
+    xp: 50,
+    titulo: 'A batida na expedição',
+    resumo: 'Alguém entortou uma prateleira com a empilhadeira e não avisou ninguém.',
+    conceitos: ['SELECT', 'WHERE', 'AND', 'IN'],
+    briefing: [
+      'Plásticos Rio Claro, quarta-feira, 10 de junho de 2026. Na volta do almoço, às 13h, a prateleira 4 da Expedição estava inteira. Às 14h30 ela apareceu com a coluna torta e um risco de tinta amarela.',
+      'No almoço as empilhadeiras ficam desligadas. Para usar depois das 13h é preciso retirar a chave de novo, e a retirada fica registrada. O encarregado acha que quem bateu ficou quieto porque está com o treinamento de empilhadeira (NR-11) vencido.',
+    ],
+    objetivos: [
+      'Descubra quais empilhadeiras são amarelas.',
+      'Veja quem retirou a chave de uma delas entre 13h e 14h30 do dia 10.',
+      'Entre essas pessoas, ache quem está com o NR-11 vencido.',
+    ],
+    pergunta: 'Quem bateu na prateleira?',
+    consultaInicial: 'SELECT * FROM empilhadeiras;',
+    dicas: [
+      'Anote os códigos das amarelas e use na tabela retiradas: WHERE empilhadeira IN (…).',
+      'Some as outras condições com AND: data = \'2026-06-10\' AND hora > \'13:00\' AND hora < \'14:30\'.',
+      'Vencido é quando a validade é anterior ao dia da batida: curso = \'NR-11\' AND validade < \'2026-06-10\'.',
+    ],
+    respostaHash: '2b6b2dfb',
+    desfecho: 'Quem bateu estava com o treinamento vencido e preferiu não avisar. Agora vai refazer o NR-11 antes de pegar uma chave de novo. Você comparou datas e horários com < e >, e levou o resultado de uma consulta para a próxima com IN.',
+    tabelas: [
+      {
+        nome: 'empilhadeiras',
+        colunas: ['codigo TEXT PRIMARY KEY', 'cor TEXT', 'capacidade_kg INTEGER'],
+        linhas: [
+          ['E-01', 'Vermelha', 2000],
+          ['E-02', 'Amarela', 2500],
+          ['E-03', 'Verde', 1500],
+          ['E-04', 'Vermelha', 2000],
+          ['E-05', 'Amarela', 1500],
+          ['E-06', 'Laranja', 2500],
+        ],
+      },
+      {
+        nome: 'retiradas',
+        colunas: ['id INTEGER PRIMARY KEY', 'operador_id INTEGER REFERENCES operadores(id)', 'empilhadeira TEXT REFERENCES empilhadeiras(codigo)', 'data TEXT', 'hora TEXT'],
+        linhas: [
+          [1, 8, 'E-05', '2026-06-09', '13:30'],
+          [2, 2, 'E-02', '2026-06-10', '07:05'],
+          [3, 6, 'E-06', '2026-06-10', '13:05'],
+          [4, 3, 'E-01', '2026-06-10', '13:10'],
+          [5, 4, 'E-02', '2026-06-10', '13:20'],
+          [6, 7, 'E-05', '2026-06-10', '13:45'],
+          [7, 1, 'E-04', '2026-06-10', '13:50'],
+          [8, 5, 'E-03', '2026-06-10', '14:00'],
+          [9, 9, 'E-02', '2026-06-10', '14:10'],
+          [10, 10, 'E-05', '2026-06-10', '15:40'],
+        ],
+      },
+      {
+        nome: 'treinamentos',
+        colunas: ['operador_id INTEGER REFERENCES operadores(id)', 'curso TEXT', 'validade TEXT'],
+        linhas: [
+          [1, 'NR-11', '2027-02-10'],
+          [2, 'NR-11', '2026-03-30'],
+          [3, 'NR-11', '2025-11-15'],
+          [4, 'NR-11', '2026-12-01'],
+          [4, 'NR-12', '2026-02-01'],
+          [5, 'NR-11', '2026-08-20'],
+          [6, 'NR-11', '2027-05-20'],
+          [7, 'NR-11', '2026-05-02'],
+          [8, 'NR-11', '2026-01-12'],
+          [9, 'NR-11', '2027-01-25'],
+          [9, 'NR-35', '2026-04-18'],
+          [10, 'NR-11', '2026-09-09'],
+        ],
+      },
+      {
+        nome: 'operadores',
+        colunas: ['id INTEGER PRIMARY KEY', 'nome TEXT'],
+        linhas: [
+          [1, 'Adilson Correia'],
+          [2, 'Bárbara Estevão'],
+          [3, 'Cícero Vilela'],
+          [4, 'Denise Guimarães'],
+          [5, 'Edson Toledo'],
+          [6, 'Fabiana Assunção'],
+          [7, 'Geraldo Paixão'],
+          [8, 'Hellen Bezerra'],
+          [9, 'Isaías Coelho'],
+          [10, 'Joyce Ventura'],
+        ],
+      },
+    ],
+  },
+
+  /* ───────────────────────────── CASO 5 ───────────────────────────── */
+  {
+    id: 'bolo-parabens',
+    nivel: 'Iniciante',
+    xp: 50,
+    titulo: 'O bolo antes do parabéns',
+    resumo: 'O bolo dos aniversariantes do mês perdeu um pedaço antes da hora da festa.',
+    conceitos: ['SELECT', 'WHERE', 'AND', 'IN'],
+    briefing: [
+      'Móveis Campo Belo, sexta-feira, 12 de junho de 2026. O RH guardou na geladeira da copa um bolo de cenoura com cobertura de chocolate para os aniversariantes do mês. Às 15h, na hora do parabéns, faltava um pedaço enorme.',
+      'Às 11h a dona Marlene viu o bolo inteiro. Depois ela achou farelo no corredor que vai para a Montagem e a Expedição. Quem passou pela copa deu depoimento, e um deles ajuda a diminuir o intervalo de horário.',
+    ],
+    objetivos: [
+      'Liste quem fez pausa na copa entre 11h e 15h do dia 12.',
+      'Leia os depoimentos dessas pessoas e descubra a que horas o bolo já estava cortado.',
+      'Com o intervalo menor e o setor certo, sobra um nome.',
+    ],
+    pergunta: 'Quem comeu o bolo antes da hora?',
+    consultaInicial: 'SELECT * FROM pausas\nWHERE data = \'2026-06-12\';',
+    dicas: [
+      'A tabela pausas também registra o bebedouro e o pátio. Junte local = \'Copa\' às condições de dia e horário.',
+      'Use WHERE funcionario_id IN (…) para ler só os depoimentos de quem esteve lá. Uma das falas diz a que horas o bolo já não estava inteiro.',
+      'Refaça a busca em pausas com hora < \'12:30\'. Depois: SELECT * FROM funcionarios WHERE id IN (…) AND setor IN (\'Montagem\', \'Expedição\').',
+    ],
+    respostaHash: '0491e477',
+    desfecho: 'Tinha chocolate até no crachá. A pessoa confessou e ficou responsável pelo bolo do mês que vem. Você usou um depoimento para ajustar o horário da busca e cruzou as listas com IN.',
+    tabelas: [
+      {
+        nome: 'pausas',
+        colunas: ['id INTEGER PRIMARY KEY', 'funcionario_id INTEGER REFERENCES funcionarios(id)', 'data TEXT', 'hora TEXT', 'local TEXT'],
+        linhas: [
+          [1, 2, '2026-06-11', '12:00', 'Copa'],
+          [2, 1, '2026-06-12', '11:00', 'Copa'],
+          [3, 7, '2026-06-12', '11:20', 'Copa'],
+          [4, 12, '2026-06-12', '11:35', 'Bebedouro'],
+          [5, 5, '2026-06-12', '12:10', 'Copa'],
+          [6, 9, '2026-06-12', '12:30', 'Copa'],
+          [7, 10, '2026-06-12', '12:45', 'Pátio'],
+          [8, 6, '2026-06-12', '13:05', 'Copa'],
+          [9, 8, '2026-06-12', '13:40', 'Copa'],
+          [10, 3, '2026-06-12', '14:15', 'Copa'],
+          [11, 11, '2026-06-12', '14:50', 'Copa'],
+          [12, 4, '2026-06-12', '15:05', 'Copa'],
+        ],
+      },
+      {
+        nome: 'depoimentos',
+        colunas: ['id INTEGER PRIMARY KEY', 'funcionario_id INTEGER REFERENCES funcionarios(id)', 'fala TEXT'],
+        linhas: [
+          [1, 1, 'Às 11h o bolo estava inteirinho. Eu mesma fechei a geladeira.'],
+          [2, 7, 'Esquentei o almoço cedo porque tinha reunião. Nem reparei no bolo.'],
+          [3, 5, 'Só fui encher minha garrafa.'],
+          [4, 9, 'Fui pegar meu iogurte meio-dia e meia e o bolo já estava cortado.'],
+          [5, 6, 'Vi que faltava um pedaço e achei que já tinham cantado parabéns.'],
+          [6, 8, 'Nem abri a geladeira.'],
+          [7, 3, 'Entrei para lavar a caneca.'],
+          [8, 11, 'Nem gosto de bolo de cenoura.'],
+          [9, 12, 'Hoje eu nem passei na copa.'],
+        ],
+      },
+      {
+        nome: 'funcionarios',
+        colunas: ['id INTEGER PRIMARY KEY', 'nome TEXT', 'setor TEXT'],
+        linhas: [
+          [1, 'Marlene Sodré', 'Limpeza'],
+          [2, 'Anderson Brito', 'Montagem'],
+          [3, 'Brenda Fonseca', 'Expedição'],
+          [4, 'Caíque Salles', 'Compras'],
+          [5, 'Dandara Meireles', 'Montagem'],
+          [6, 'Elias Valadares', 'Expedição'],
+          [7, 'Flora Castilho', 'Financeiro'],
+          [8, 'Gilson Arantes', 'Montagem'],
+          [9, 'Hanna Lustosa', 'Qualidade'],
+          [10, 'Ivan Quintela', 'Expedição'],
+          [11, 'Júlia Peçanha', 'Projetos'],
+          [12, 'Kaio Dorneles', 'Montagem'],
+        ],
+      },
+    ],
+  },
+
+  /* ───────────────────────────── CASO 6 ───────────────────────────── */
+  {
     id: 'ordem-falsa',
     nivel: 'Iniciante',
     xp: 100,
@@ -189,7 +527,7 @@ window.CASOS = [
     ],
   },
 
-  /* ───────────────────────────── CASO 3 ───────────────────────────── */
+  /* ───────────────────────────── CASO 7 ───────────────────────────── */
   {
     id: 'rolamentos',
     nivel: 'Intermediário',
@@ -296,7 +634,7 @@ window.CASOS = [
     ],
   },
 
-  /* ───────────────────────────── CASO 4 ───────────────────────────── */
+  /* ───────────────────────────── CASO 8 ───────────────────────────── */
   {
     id: 'horas-extras',
     nivel: 'Intermediário',
@@ -392,7 +730,7 @@ window.CASOS = [
     ],
   },
 
-  /* ───────────────────────────── CASO 5 ───────────────────────────── */
+  /* ───────────────────────────── CASO 9 ───────────────────────────── */
   {
     id: 'pasteurizador',
     nivel: 'Avançado',
@@ -500,7 +838,7 @@ window.CASOS = [
     ],
   },
 
-  /* ───────────────────────────── CASO 6 ───────────────────────────── */
+  /* ───────────────────────────── CASO 10 ───────────────────────────── */
   {
     id: 'desenho-vazado',
     nivel: 'Avançado',
